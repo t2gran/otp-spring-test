@@ -28,6 +28,12 @@ class TransactionManager {
     currentTransaction.set(nextTx);
   }
 
+  void rollback() {
+    for (var repository : repositories) {
+      repository.reset();
+    }
+  }
+
   void register(TransactionalRepository<?, ?> repository) {
     repositories.add(repository);
   }

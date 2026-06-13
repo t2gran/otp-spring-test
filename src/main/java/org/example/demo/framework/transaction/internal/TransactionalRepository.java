@@ -32,6 +32,10 @@ class TransactionalRepository<S, M> {
     return this::currentRepository;
   }
 
+  void reset() {
+    repository.set(null);
+  }
+
   void commit(Transaction lastTransaction, Transaction nextTransaction) {
     M repository = this.repository.get();
 

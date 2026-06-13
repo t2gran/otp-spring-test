@@ -58,7 +58,13 @@ class DefaultUpdateManager implements UpdateManager {
   @Override
   public Future<Void> submit(Consumer<WriteContext> task) {
     return executor.submit(() -> {
-      task.accept(new DefaultWriteContext(eventHandlers));
+      try {
+        task.accept(new DefaultWriteContext(eventHandlers));
+      } catch (Exception e) {
+        // Discard any partial mutations so the next task starts from the last clean snapshot.
+        transactionManager.rollback();
+        throw e;
+      }
       return null;
     });
   }

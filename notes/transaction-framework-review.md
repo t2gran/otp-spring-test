@@ -8,7 +8,7 @@ that context, not just the current demo.
 
 ## Bugs
 
-### 1. Failed tasks leave dirty state for subsequent tasks
+### 1. ~~Failed tasks leave dirty state for subsequent tasks~~ **FIXED**
 `TransactionalRepository` / `DefaultUpdateManager`
 
 This is the most serious issue. In `currentRepository()`:
@@ -183,7 +183,7 @@ race to a future maintainer. A brief comment would prevent a false alarm.
 
 | # | Severity | Item |
 |---|---|---|
-| 1 | **Bug** | Failed tasks corrupt mutable state for subsequent tasks |
+| 1 | ~~**Bug**~~ Fixed | Failed tasks corrupt mutable state for subsequent tasks |
 | 2 | **Bug** | Public `TransactionScope` interface + hidden cast = runtime `ClassCastException` |
 | 3 | **Bug** | `TransactionFactory` casts `RepositoryRegistry` to internal type |
 | 4 | **Design** | Unsynchronized `ArrayList` in `TransactionManager` |
